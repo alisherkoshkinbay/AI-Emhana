@@ -71,6 +71,11 @@ export function Login() {
               <button type="button" key={e} className="chip" onClick={() => { setEmail(e); setPassword(p) }}>{l}</button>
             ))}
           </div>
+          {import.meta.env.VITE_DEMO && (
+            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 ring-1 ring-amber-200">
+              Бұл — браузердегі демо: барлық деректер ойдан шығарылған және тек осы браузерде сақталады. Gemini, Python моделі, көше картасы және OpenStreetMap іздеуі тек сервері бар толық нұсқада істейді.
+            </p>
+          )}
         </div>
       </form>
     </Shell>

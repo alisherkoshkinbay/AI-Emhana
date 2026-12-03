@@ -165,7 +165,9 @@ export default function Clinics({ embedded = false }: { embedded?: boolean }) {
               <p className="text-sm font-semibold">Айналадағы барлық нақты медициналық нысандар</p>
               <p className="text-xs text-slate-500">OpenStreetMap дерекқорынан 3 км радиуста. Онлайн жазылу тек біздің желідегі емханаларға қолжетімді.</p>
             </div>
-            {osm.state === 'ok'
+            {import.meta.env.VITE_DEMO
+              ? <p className="w-full text-xs text-amber-700">Бұл демо сілтемеде жоқ: OpenStreetMap іздеуі тек сервері бар толық нұсқада істейді.</p>
+              : osm.state === 'ok'
               ? <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-200">{osm.items.length} нысан табылды</Badge>
               : <button className="btn-secondary btn-sm" onClick={loadOsm} disabled={osm.state === 'loading'}>{osm.state === 'loading' ? 'Жүктеліп жатыр…' : 'Картаға шығару'}</button>}
             {osm.state === 'error' && <p className="w-full text-xs text-rose-600">{osm.msg}. Интернет байланысын тексеріп, қайталаңыз.</p>}

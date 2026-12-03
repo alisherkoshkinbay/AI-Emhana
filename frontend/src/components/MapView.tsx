@@ -39,18 +39,24 @@ export default function MapView({ center, zoom = 12, pins, height = 420, fitToPi
     if (!el.current || map.current) return
     map.current = L.map(el.current, { zoomControl: true, scrollWheelZoom: false, attributionControl: true })
       .setView(center, zoom)
-    // OpenStreetMap tiles — free, no API key. If they fail to load (blocked network), switch to the HOT mirror.
-    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map.current)
-    let failed = 0
-    osm.on('tileerror', () => {
-      if (++failed !== 4 || !map.current) return
-      map.current.removeLayer(osm)
-      L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
-        maxZoom: 19, subdomains: 'abc', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, HOT',
+    if (import.meta.env.VITE_DEMO) {
+      // Browser demo link: the page may load only its own files, so no map tiles — a schematic grid instead
+      map.current.getContainer().classList.add('map-offline')
+      map.current.attributionControl.addAttribution('Демо: көше картасы тек толық нұсқада')
+    } else {
+      // OpenStreetMap tiles — free, no API key. If they fail to load (blocked network), switch to the HOT mirror.
+      const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(map.current)
-    })
+      let failed = 0
+      osm.on('tileerror', () => {
+        if (++failed !== 4 || !map.current) return
+        map.current.removeLayer(osm)
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+          maxZoom: 19, subdomains: 'abc', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, HOT',
+        }).addTo(map.current)
+      })
+    }
     layer.current = L.layerGroup().addTo(map.current)
     return () => { map.current?.remove(); map.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,6 +1,9 @@
 import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+
+// The browser demo is a single static page, so it routes with #/… URLs
+const AppRouter = import.meta.env.VITE_DEMO ? HashRouter : BrowserRouter
 import '@fontsource-variable/inter'
 import './index.css'
 import Layout from './components/Layout'
@@ -47,7 +50,7 @@ const L = (el: ReactNode) => <Guard role="LAB">{el}</Guard>
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
-      <BrowserRouter>
+      <AppRouter>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/clinics" element={<Clinics />} />
@@ -77,7 +80,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/lab/import" element={L(<LabImport />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </AppRouter>
       <Toaster />
     </AuthProvider>
   </StrictMode>,

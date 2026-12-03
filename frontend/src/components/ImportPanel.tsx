@@ -59,7 +59,7 @@ export default function ImportPanel({ endpoint, extra = {}, template, templateNa
           <p className="mt-1 text-sm text-slate-500">Excel-де: Файл → Сақтау → CSV. Бағандар: <code className="rounded bg-slate-100 px-1">{template.split(/\r?\n/)[0]}</code></p></div>
         <div className="flex flex-wrap justify-center gap-2">
           <button className="btn-primary" onClick={() => input.current?.click()} disabled={busy}><FileUp className="size-4" />Файл таңдау</button>
-          <button className="btn-secondary" onClick={download}><Download className="size-4" />Үлгіні жүктеп алу</button>
+          {!import.meta.env.VITE_DEMO && <button className="btn-secondary" onClick={download}><Download className="size-4" />Үлгіні жүктеп алу</button>}
           <button className="btn-ghost" onClick={() => { setCsv(template); setFileName(templateName); check(template) }} disabled={busy}>Үлгімен сынап көру</button>
         </div>
         <input ref={input} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { load(e.target.files?.[0]); e.target.value = '' }} />

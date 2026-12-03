@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Scan the app sources explicitly: the browser-demo build (vite.demo.config.ts) has its root in demo/ */
+@source "../src";
 @import "leaflet/dist/leaflet.css";
 
 @theme {
@@ -63,3 +65,9 @@
 
 .pin-hospital { background: #7c3aed; border: 2px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Browser demo (no tiles allowed): a schematic map grid */
+.map-offline { background-color: #0b1122; background-image: linear-gradient(rgb(143 178 255 / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(143 178 255 / .08) 1px, transparent 1px); background-size: 48px 48px; }
+
+/* Decorative glows and the perspective grid may reach past the screen edge: never a horizontal scrollbar for them */
+body { overflow-x: clip; }

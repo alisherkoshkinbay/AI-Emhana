@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 # dist is committed on purpose (see root .gitignore)
 dist-ssr
+# browser demo: build output and the generated PGlite bundle (npm run build:demo)
+dist-demo
+demo/pglite-data.ts
 *.local
 
 # Editor directories and files

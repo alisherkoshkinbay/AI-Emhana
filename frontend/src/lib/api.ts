@@ -57,13 +57,21 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   const token = tokenStore.get()
   if (token) headers.Authorization = `Bearer ${token}`
-  let res: Response
+  // Browser demo build: the backend runs inside the page (frontend/demo/runtime.ts) — no network.
+  const inPage = (window as unknown as { __emhanaApi?: (m: string, u: string, b: unknown, t: string | null) => Promise<{ status: number; data: unknown }> }).__emhanaApi
+  let res: { ok: boolean; status: number }
+  let data: { error?: string } | null
   try {
-    res = await fetch(`/api${path}`, { method: opts.method ?? 'GET', headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) })
+    if (inPage) {
+      const r = await inPage(opts.method ?? 'GET', `/api${path}`, opts.body, token)
+      res = { ok: r.status < 400, status: r.status }; data = r.data as typeof data
+    } else {
+      const f = await fetch(`/api${path}`, { method: opts.method ?? 'GET', headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) })
+      res = f; data = await f.json().catch(() => null)
+    }
   } catch {
     throw new ApiError(0, 'Серверге қосылу мүмкін болмады. Сервер іске қосылғанын тексеріңіз.')
   }
-  const data = await res.json().catch(() => null)
   if (!res.ok) {
     if (res.status === 401 && token) { tokenStore.set(null); window.dispatchEvent(new Event('emhana:logout')) }
     throw new ApiError(res.status, data?.error ?? `Қате ${res.status}`)
