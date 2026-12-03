@@ -41,7 +41,7 @@ node start.mjs
 | Backend | **Node.js, Express 5, TypeScript** (tsx) |
 | Дерекқор | **PostgreSQL** + **Drizzle ORM** (SQL миграциялар, seed) |
 | Қауіпсіздік | JWT, bcrypt, рөлге негізделген қол жеткізу (RBAC), zod валидациясы, helmet, CORS, орталықтандырылған қате өңдеу, `.env` |
-| Тесттер | Vitest + Supertest (79 тест) + Python unittest (3 тест) |
+| Тесттер | Vitest + Supertest (84 тест) + Python unittest (3 тест) |
 | DevOps | Docker, Docker Compose, GitHub Actions CI |
 | AI | Өз триаж моделіміз: **Node.js** — Naive Bayes + медициналық лексикон + қауіп ережелері; **Python AI-сервисі** — scikit-learn (TF-IDF + Logistic Regression), екеуі ансамбль болып біріктіріледі; қаласаңыз — Google Gemini (`.env` арқылы) |
 | AI-сервис | **Python 3**, scikit-learn, стандартты `http.server` (`ai-service/`, порт 8001) |
@@ -79,7 +79,7 @@ ai-emhana/
 │   │   ├── routes/           # auth, catalog, patient, doctor, admin, notifications
 │   │   ├── services/         # triage (AI), assistant (чат), booking, geo, notify
 │   │   └── lib/              # catalog (мамандықтар, өңірлер, талдаулар), time, errors
-│   └── tests/                # 7 файл, 79 тест
+│   └── tests/                # 7 файл, 84 тест
 └── frontend/
     ├── dist/                 # дайын құрастырылған сайт (Node-тан басқа ештеңе керек емес)
     └── src/
@@ -148,7 +148,7 @@ npm run db:seed                # демо деректер (бос дерекқ�
 npm run db:reset               # бәрін өшіріп, қайта жасау + демо деректер
 
 # --- тексеру
-cd backend && npm test         # 79 тест
+cd backend && npm test         # 84 тест
 cd ai-service && python -m unittest test_model   # Python моделінің 3 тесті
 cd ai-service && python server.py               # Python AI-сервисін бөлек қосу
 cd backend && npm run typecheck
@@ -271,7 +271,7 @@ docker compose up --build      # http://localhost:4000
 | Не тексерілді | Нәтиже |
 |---|---|
 | Backend TypeScript (`npm run typecheck`) | қатесіз |
-| Backend тесттері (`npm test`) | **79 / 79 өтті** (Python сервисі: ансамбль, сервис өшкенде Node.js моделіне ауысу, қауіп ережелері Python-ға тәуелсіз; зертхана, CSV импорт, аудит журналы, жақын емханалар, Gemini қабаты (жалған API-мен), auth, RBAC, жазылу, қос брондау, ауыстыру, болдырмау, дәрігер жазбалары, талдаулар, хабарламалар, әкімші CRUD, статистика, AI қауіпсіздігі, триаж) |
+| Backend тесттері (`npm test`) | **84 / 84 өтті** (Gemini: «модель жүктелген» (503) — қайта сұрау және басқа модельге ауысу, қате кілтті қайталамау; Python сервисі: ансамбль, сервис өшкенде Node.js моделіне ауысу, қауіп ережелері Python-ға тәуелсіз; зертхана, CSV импорт, аудит журналы, жақын емханалар, Gemini қабаты (жалған API-мен), auth, RBAC, жазылу, қос брондау, ауыстыру, болдырмау, дәрігер жазбалары, талдаулар, хабарламалар, әкімші CRUD, статистика, AI қауіпсіздігі, триаж) |
 | Frontend TypeScript + build | қатесіз |
 | PGlite режимі (әдепкі) | миграция + seed + барлық API ✓ |
 | Нақты PostgreSQL 16 сервері | миграция + seed + API ✓, partial unique index дерекқорда бар |
