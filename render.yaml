@@ -1,0 +1,24 @@
+# Render Blueprint: one free web service (Node.js API + prebuilt React frontend).
+# Database: built-in PGlite (PostgreSQL in WASM) — demo data is re-seeded on every restart.
+# Deploy: https://dashboard.render.com/blueprint/new?repo=https://github.com/alisherkoshkinbay/AI-Emhana
+services:
+  - type: web
+    name: ai-emhana
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm ci --include=dev
+    startCommand: cd backend && npx tsx src/index.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_DIST
+        value: ../frontend/dist
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_SERVICE_URL
+        value: ""
+      - key: GEMINI_API_KEY
+        sync: false
