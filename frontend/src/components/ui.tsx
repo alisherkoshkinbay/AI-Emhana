@@ -41,7 +41,7 @@ export function Spinner({ label = 'Жүктеліп жатыр…' }: { label?: 
 
 export function Empty({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white/60 px-6 py-10 text-center">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-slate-100/60 px-6 py-10 text-center">
       <Inbox className="size-8 text-slate-400" />
       <p className="mt-3 font-semibold">{title}</p>
       {text && <p className="mt-1 max-w-sm text-sm text-slate-500">{text}</p>}
@@ -64,8 +64,8 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   }, [open, onClose])
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-[2000] flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={title} className={`max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-lg'}`}>
+    <div className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div role="dialog" aria-modal="true" aria-label={title} className={`max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-slate-100 p-6 shadow-2xl sm:rounded-3xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-lg'}`}>
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 className="text-lg font-bold">{title}</h2>
           <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Жабу"><X className="size-4" /></button>
@@ -92,7 +92,7 @@ export function Toaster() {
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[3000] flex flex-col gap-2" aria-live="polite">
       {items.map((t) => (
-        <div key={t.id} className={`rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${t.kind === 'ok' ? 'bg-ink' : 'bg-rose-600'}`}>{t.text}</div>
+        <div key={t.id} className={`rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${t.kind === 'ok' ? 'bg-[#1f2945] ring-1 ring-[#8fb2ff33]' : 'bg-rose-600'}`}>{t.text}</div>
       ))}
     </div>
   )
@@ -103,7 +103,7 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
     <div role="tablist" className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
       {items.map((i) => (
         <button key={i.value} role="tab" aria-selected={value === i.value} onClick={() => onChange(i.value)}
-          className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${value === i.value ? 'bg-white text-ink shadow-sm' : 'text-slate-500 hover:text-ink'}`}>
+          className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${value === i.value ? 'bg-slate-300 text-ink shadow-sm' : 'text-slate-500 hover:text-ink'}`}>
           {i.label}{i.count !== undefined && <span className="ml-1.5 text-xs text-slate-400">{i.count}</span>}
         </button>
       ))}

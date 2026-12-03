@@ -30,7 +30,7 @@ export default function PatientDashboard() {
         <Card className="p-6 lg:col-span-2">
           <div className="flex items-center justify-between"><h2 className="font-bold">Келесі қабылдау</h2><Link to="/patient/appointments" className="text-sm font-semibold text-brand-600">Барлығы</Link></div>
           {a ? (
-            <div className="mt-4 flex flex-wrap items-center gap-5 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-5 text-white">
+            <div className="mt-4 flex flex-wrap items-center gap-5 rounded-2xl bg-[linear-gradient(180deg,#6b9bff,#3a6ff2_55%,#2c5ee0)] shadow-[inset_0_1px_0_rgb(255_255_255/.4),0_6px_0_#1b3b9e,0_18px_30px_-12px_rgb(58_111_242/.6)] p-5 text-white">
               <div className="grid size-16 place-items-center rounded-2xl bg-white/15 text-center"><span className="text-2xl font-bold leading-none">{a.startAt.slice(8, 10)}</span><span className="text-[11px]">{fmtDateShort(a.startAt).split(' ')[1]}</span></div>
               <div className="min-w-0 flex-1">
                 <p className="text-lg font-bold">{fmtWhen(a.startAt)}</p>
@@ -50,7 +50,7 @@ export default function PatientDashboard() {
 
         <div className="grid content-start gap-6">
           <Card className="overflow-hidden">
-            <div className="bg-gradient-to-br from-brand-50 to-white p-6">
+            <div className="bg-gradient-to-br from-brand-50 to-slate-100 p-6">
               <span className="grid size-11 place-items-center rounded-xl bg-brand-600 text-white"><Bot className="size-5" /></span>
               <h2 className="mt-3 font-bold">AI денсаулық көмекшісі</h2>
               <p className="mt-1 text-sm text-slate-600">Белгілеріңізді жазыңыз немесе талдау терминін сұраңыз.</p>

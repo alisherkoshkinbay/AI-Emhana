@@ -48,7 +48,7 @@ const SEARCH: Record<Role, { placeholder: string; to: string }> = {
 
 export function Logo({ className = 'size-9' }: { className?: string }) {
   return (
-    <span className={`grid shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-600/30 ${className}`}>
+    <span className={`grid shrink-0 place-items-center rounded-xl bg-[linear-gradient(145deg,#5f90ff,#2c5ee0)] text-white shadow-md shadow-brand-600/30 ${className}`}>
       <HeartPulse className="size-[55%]" />
     </span>
   )
@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-brand-50/60 to-slate-50">
       {/* sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-[1100] flex w-72 flex-col border-r border-slate-200/70 bg-white/95 px-4 py-5 backdrop-blur transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-[1100] flex w-72 flex-col border-r border-slate-200/70 bg-slate-50/95 px-4 py-5 backdrop-blur transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between px-2">
           <Link to="/" className="flex items-center gap-2.5 text-lg font-bold"><Logo />AI Емхана</Link>
           <button className="btn-ghost btn-sm lg:hidden" onClick={() => setOpen(false)} aria-label="Мәзірді жабу"><X className="size-4" /></button>
@@ -79,17 +79,17 @@ export default function Layout({ children }: { children: ReactNode }) {
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-4 text-white">
+        <div className="mt-auto rounded-2xl bg-[linear-gradient(180deg,#6b9bff,#3a6ff2_55%,#2c5ee0)] shadow-[inset_0_1px_0_rgb(255_255_255/.4),0_6px_0_#1b3b9e,0_18px_30px_-12px_rgb(58_111_242/.6)] p-4 text-white">
           <p className="text-sm font-semibold">Шұғыл жағдай ма?</p>
           <p className="mt-1 text-xs text-brand-100">Кеуде ауыруы, тыныс тарылуы, есінен тану — онлайн жазылуды күтпеңіз.</p>
-          <a href="tel:103" className="mt-3 inline-flex rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-brand-700">103-ке қоңырау</a>
+          <a href="tel:103" className="mt-3 inline-flex rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-brand-700">103-ке қоңырау</a>
         </div>
       </aside>
-      {open && <div className="fixed inset-0 z-[1050] bg-ink/30 lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 z-[1050] bg-black/60 lg:hidden" onClick={() => setOpen(false)} />}
 
       <div className="lg:pl-72">
         {/* topbar */}
-        <header className="sticky top-0 z-[1000] flex items-center gap-3 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-[1000] flex items-center gap-3 border-b border-slate-200/70 bg-slate-50/80 px-4 py-3 backdrop-blur sm:px-6">
           <button className="btn-ghost btn-sm lg:hidden" onClick={() => setOpen(true)} aria-label="Мәзір"><Menu className="size-5" /></button>
           <form className="relative hidden max-w-md flex-1 sm:block" onSubmit={(e) => {
             e.preventDefault()
@@ -136,7 +136,7 @@ function Notifications() {
         {data.unread > 0 && <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{data.unread}</span>}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="absolute right-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <p className="font-semibold">Хабарламалар</p>
             {data.unread > 0 && <button className="text-xs font-semibold text-brand-600 hover:underline" onClick={async () => { await post('/notifications/read-all'); load() }}>Барлығын оқылды деу</button>}
@@ -178,7 +178,7 @@ function ProfileMenu({ name, role, profileTo, onLogout }: { name: string; role: 
         <span className="hidden text-left sm:block"><span className="block text-sm font-semibold leading-tight">{name}</span><span className="block text-xs text-slate-500">{role}</span></span>
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl">
+        <div role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-1.5 shadow-2xl">
           {profileTo && <Link role="menuitem" to={profileTo} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-slate-50"><UserRound className="size-4" />Профиль</Link>}
           <button role="menuitem" onClick={onLogout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-rose-600 hover:bg-rose-50"><LogOut className="size-4" />Шығу</button>
         </div>

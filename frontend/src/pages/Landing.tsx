@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Bot, CalendarCheck, ClipboardList, FlaskConical, MapPin, Phone, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react'
-import Building from '../components/Building'
+import HeroStack from '../components/HeroStack'
 import { Logo } from '../components/Layout'
 import MapView, { escapeHtml, type Pin } from '../components/MapView'
 import { Badge, ErrorBox } from '../components/ui'
@@ -52,11 +52,15 @@ export default function Landing() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-brand-50 via-white to-slate-50">
+    <div className="min-h-screen bg-[#060913]">
       <div className="relative isolate">
       <div className="bg-mountains pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[340px] sm:h-[420px]" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-0 top-[38%] -z-20 h-[420px] overflow-hidden [perspective:700px]" aria-hidden>
+        <div className="absolute -inset-x-1/2 top-0 h-[900px] origin-top [transform:rotateX(68deg)] bg-[linear-gradient(rgb(143_178_255/.14)_1px,transparent_1px),linear-gradient(90deg,rgb(143_178_255/.14)_1px,transparent_1px)] bg-[size:64px_64px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#060913,transparent_35%,transparent_60%,#060913)]" />
+      </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-slate-50/0 to-transparent" aria-hidden />
-      <header className="sticky top-0 z-[1000] border-b border-slate-200/60 bg-white/80 backdrop-blur">
+      <header className="sticky top-0 z-[1000] border-b border-slate-200/60 bg-slate-50/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 text-lg font-bold"><Logo />AI Емхана</Link>
           <nav className="ml-auto hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex">
@@ -89,7 +93,7 @@ export default function Landing() {
             ))}
           </div>
         </div>
-        <div className="relative"><Building /></div>
+        <div className="relative"><HeroStack /></div>
       </section>
 
       </div>
@@ -153,7 +157,7 @@ export default function Landing() {
               <div className="grid content-start gap-4">
                 {r.route !== 'call_103' && <MapView center={[r.location.lat, r.location.lon]} zoom={11} pins={pins} height={300} />}
                 {r.daysSaved && (
-                  <div className="flex gap-3 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-4 text-white">
+                  <div className="flex gap-3 rounded-2xl bg-[linear-gradient(180deg,#6b9bff,#3a6ff2_55%,#2c5ee0)] shadow-[inset_0_1px_0_rgb(255_255_255/.4),0_6px_0_#1b3b9e,0_18px_30px_-12px_rgb(58_111_242/.6)] p-4 text-white">
                     <Sparkles className="size-5 shrink-0" />
                     <p className="text-sm">Ең жақын емханадан гөрі <b>{r.options.find((o) => o.doctorId === r.earliestId)?.clinicName}</b> емханасында <b>{Math.round(r.daysSaved)} күн ерте</b> қабылдайды.</p>
                   </div>
@@ -222,7 +226,7 @@ export default function Landing() {
           </div>
           <Link to="/login" className="btn-secondary">Кабинетке кіру<ArrowRight className="size-4" /></Link>
         </div>
-        <div className="mt-10 flex flex-wrap items-center gap-6 rounded-3xl bg-gradient-to-br from-brand-700 to-ink p-8 text-white">
+        <div className="mt-10 flex flex-wrap items-center gap-6 rounded-3xl bg-[linear-gradient(135deg,#1d3a8a,#0d1326)] border border-[#8fb2ff1f] p-8 text-white">
           <ShieldCheck className="size-12 text-emerald-300" />
           <div className="min-w-0 flex-1">
             <p className="text-xl font-bold">Деректеріңіз қорғалған</p>

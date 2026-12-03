@@ -59,7 +59,7 @@ export default function SlotPicker({ open, onClose, onDone, doctor, appointmentI
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Күн">
         {days.map((d) => (
           <button key={d} role="tab" aria-selected={d === day} onClick={() => setDay(d)}
-            className={`grid min-w-14 place-items-center rounded-xl border px-2 py-2 text-center transition ${d === day ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 bg-white hover:border-brand-500'}`}>
+            className={`grid min-w-14 place-items-center rounded-xl border px-2 py-2 text-center transition ${d === day ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 bg-slate-100 hover:border-brand-500'}`}>
             <span className={`text-[11px] ${d === day ? 'text-brand-100' : 'text-slate-500'}`}>{DAYS_SHORT[parse(d).getDay()]}</span>
             <span className="text-lg font-bold">{parse(d).getDate()}</span>
           </button>

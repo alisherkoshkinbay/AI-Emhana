@@ -151,7 +151,7 @@ export default function Clinics({ embedded = false }: { embedded?: boolean }) {
           <div className="relative">
             <MapView center={[place.lat, place.lon]} zoom={13} pins={pins} height={560} onPinClick={onPin} focus={sel && focusId === sel.id ? [sel.lat, sel.lon] : null} />
             {sel && (
-              <div className="absolute inset-x-3 bottom-3 z-[500] flex flex-wrap items-center gap-3 rounded-2xl bg-white/90 p-3 shadow-lg backdrop-blur sm:inset-x-auto sm:left-3 sm:max-w-sm">
+              <div className="absolute inset-x-3 bottom-3 z-[500] flex flex-wrap items-center gap-3 rounded-2xl bg-slate-100/90 p-3 shadow-lg backdrop-blur sm:inset-x-auto sm:left-3 sm:max-w-sm">
                 <span className="grid size-10 place-items-center rounded-xl bg-brand-600 text-white"><Building2 className="size-5" /></span>
                 <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{sel.name}</p><p className="text-xs text-slate-500">{sel.distanceKm} км · көлікпен ≈ {travel(sel.distanceKm).car} мин</p></div>
                 <a className="btn-secondary btn-sm" target="_blank" rel="noreferrer"
@@ -222,9 +222,9 @@ export default function Clinics({ embedded = false }: { embedded?: boolean }) {
   if (embedded) return (<><PageHeader title="Жақын емханалар" subtitle="Орныңызды анықтаңыз немесе ауданды таңдаңыз — ең жақын және ең ерте қабылдайтын емхананы көрсетеміз" />{body}</>)
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-brand-50 via-white to-slate-50">
+    <div className="relative min-h-screen bg-gradient-to-b from-brand-50 via-slate-50 to-slate-50">
       <div className="bg-mountains pointer-events-none absolute inset-x-0 bottom-0 h-80 opacity-40" aria-hidden />
-      <header className="sticky top-0 z-[1000] border-b border-slate-200/60 bg-white/80 backdrop-blur">
+      <header className="sticky top-0 z-[1000] border-b border-slate-200/60 bg-slate-50/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 text-lg font-bold"><Logo />AI Емхана</Link>
           {user ? <Link to={homeFor(user.role)} className="btn-primary ml-auto">Кабинетім<ArrowRight className="size-4" /></Link>

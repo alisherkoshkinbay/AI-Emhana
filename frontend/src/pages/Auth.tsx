@@ -17,7 +17,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle: string;
           <p className="mt-14 text-4xl font-extrabold leading-tight tracking-tight">Дәрігерге жазылу — бір минутта</p>
           <ul className="mt-6 grid gap-3 text-slate-700">
             {[[<Bot key="b" />, 'AI белгілерді талдап, қай маманға баруды айтады'], [<MapPinned key="m" />, 'Жақын емхананың ең ерте бос уақытын табады'], [<FlaskConical key="f" />, 'Талдау нәтижелері мен қорытынды — телефоныңызда']].map(([i, t]) => (
-              <li key={String(t)} className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-white/80 text-brand-600 shadow-soft [&>svg]:size-[18px]">{i}</span>{t}</li>
+              <li key={String(t)} className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-slate-50/80 text-brand-600 shadow-soft [&>svg]:size-[18px]">{i}</span>{t}</li>
             ))}
           </ul>
         </div>
