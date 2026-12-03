@@ -74,7 +74,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-44 pt-12 sm:px-6 sm:pb-56 lg:grid-cols-2 lg:pt-16">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 overflow-x-clip px-4 pb-44 pt-12 sm:px-6 sm:pb-56 lg:grid-cols-2 lg:pt-16">
         <div>
           <Badge className="bg-brand-50 text-brand-700 ring-brand-200"><Sparkles className="size-3.5" />Қазақстанның 20 өңірі бойынша</Badge>
           <h1 className="mt-4 text-5xl font-extrabold tracking-tight sm:text-6xl"><span className="bg-gradient-to-br from-brand-500 to-brand-700 bg-clip-text text-transparent">AI</span> Емхана</h1>
@@ -86,7 +86,7 @@ export default function Landing() {
           </div>
           <div className="mt-8 grid max-w-xl grid-cols-3 gap-3">
             {[[<MapPin key="a" />, '20 өңір', 'бүкіл ел'], [<CalendarCheck key="b" />, 'Онлайн', 'жазылу 24/7'], [<ShieldCheck key="c" />, 'Қауіпсіз', 'диагноз қоймайды']].map(([i, t, s]) => (
-              <div key={String(t)} className="card flex items-center gap-3 p-3">
+              <div key={String(t)} className="card flex min-w-0 flex-col items-start gap-2 p-3 sm:flex-row sm:items-center sm:gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 [&>svg]:size-5">{i}</span>
                 <span><span className="block text-sm font-bold">{t}</span><span className="block text-xs text-slate-500">{s}</span></span>
               </div>

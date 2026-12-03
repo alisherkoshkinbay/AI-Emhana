@@ -7,8 +7,9 @@ type Api = (m: string, u: string, b: unknown, t: string | null) => Promise<{ sta
 const w = window as any
 // Start after the page's own load event, so the interface is shown first and the large database files load after it
 const loading: Promise<Api> = new Promise<void>((go) => {
-  if (document.readyState === 'complete') go()
-  else addEventListener('load', () => go(), { once: true })
+  if (document.readyState === 'complete') return go()
+  addEventListener('load', () => go(), { once: true })
+  setTimeout(go, 2500) // a slow image or font must not hold the database back
 }).then(() => import('./runtime')).then(async () => { await w.__emhanaReady; return w.__emhanaRealApi as Api })
 w.__emhanaApi = ((m, u, b, t) => loading.then((api) => api(m, u, b, t))) as Api
 w.__emhanaLoading = loading
