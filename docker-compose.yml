@@ -1,0 +1,25 @@
+# PostgreSQL + AI Емхана.   Run:  docker compose up --build   ->  http://localhost:4000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: emhana
+      POSTGRES_PASSWORD: emhana
+      POSTGRES_DB: emhana
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emhana"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["4000:4000"]
+    environment:
+      DATABASE_URL: postgresql://emhana:emhana@db:5432/emhana
+      JWT_SECRET: ${JWT_SECRET:-please-set-a-long-random-secret-in-dotenv}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  pgdata:

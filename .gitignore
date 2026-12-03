@@ -1,0 +1,8 @@
+node_modules/
+backend/.pgdata/
+backend/.env
+.env
+*.log
+# frontend/dist is committed on purpose: the app runs without building the frontend
+__pycache__/
+*.pyc

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-ink: #0b1b3f;
+  --shadow-soft: 0 1px 2px rgb(15 40 100 / 0.04), 0 8px 24px -12px rgb(37 99 235 / 0.18);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+}
+
+/* Reusable design-system classes (Tailwind v4 @utility so they can be composed with @apply) */
+@utility card { @apply rounded-2xl border border-white/70 bg-white/85 shadow-soft backdrop-blur-md; }
+@utility bg-mountains { background: url("/bg-almaty.svg") center bottom / cover no-repeat; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-600/25 hover:brightness-110; }
+@utility btn-secondary { @apply btn border border-slate-200 bg-white text-ink hover:border-brand-200 hover:bg-brand-50; }
+@utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+@utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+@utility input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility chip { @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:border-brand-500 hover:text-brand-700; }
+@utility table-head { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+@utility table-cell { @apply px-4 py-3 text-sm; }
+
+.leaflet-container { font-family: var(--font-sans); }
+.pin { border-radius: 9999px; }
+.pin-me { background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(37 99 235 / .25); }
+.pin-partner, .pin-best { display: grid !important; place-items: center; background: #fff; border: 3px solid #2563eb; box-shadow: 0 6px 14px -6px rgb(0 0 0 / .5); }
+.pin-best { background: #2563eb; border-color: #fff; }
+.pin-partner span, .pin-best span { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #0b1b3f; color: #fff; font: 600 11px/1 var(--font-sans); padding: 4px 6px; border-radius: 6px; }
+.pin-best span { background: #2563eb; }
+.pin-hospital { background: #e11d48; border: 2px solid #fff; }
+.pin-clinic { background: #64748b; border: 2px solid #fff; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.pin-hospital { background: #7c3aed; border: 2px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

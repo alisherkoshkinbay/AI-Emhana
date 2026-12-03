@@ -1,0 +1,13 @@
+{
+  "name": "ai-emhana",
+  "private": true,
+  "description": "AI Емхана — smart healthcare web application (React + Express + PostgreSQL)",
+  "scripts": {
+    "start": "node start.mjs",
+    "setup": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "npm --prefix backend test",
+    "build": "npm --prefix frontend run build"
+  }
+}
